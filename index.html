@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>スマートハウス設計 参考資料</title>
+<style>
+  body{
+    margin:0;
+    font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+    background:#f4f7fb;
+    color:#222;
+    line-height:1.7;
+  }
+  .page{
+    max-width:1000px;
+    margin:24px auto;
+    background:#fff;
+    padding:36px 42px;
+    border-radius:18px;
+    box-shadow:0 8px 24px rgba(0,0,0,.08);
+  }
+  h1{
+    text-align:center;
+    font-size:32px;
+    margin:0 0 6px;
+    color:#1f4e79;
+  }
+  .subtitle{
+    text-align:center;
+    font-size:18px;
+    margin-bottom:26px;
+    color:#555;
+  }
+  h2{
+    font-size:24px;
+    margin-top:34px;
+    padding:10px 14px;
+    color:#fff;
+    background:#1f4e79;
+    border-radius:10px;
+  }
+  h3{
+    font-size:20px;
+    margin-top:22px;
+    border-left:8px solid #6fa8dc;
+    padding-left:12px;
+    color:#1f4e79;
+  }
+  .notice{
+    background:#fff7df;
+    border-left:8px solid #f1c232;
+    padding:14px 18px;
+    border-radius:8px;
+    margin:18px 0;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:14px;
+  }
+  .card{
+    border:1px solid #d8e5f3;
+    border-radius:14px;
+    padding:16px;
+    background:#fbfdff;
+  }
+  .card h3{margin-top:0;}
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:14px 0 22px;
+    font-size:15px;
+  }
+  th,td{
+    border:1px solid #cfd8e3;
+    padding:10px 12px;
+    vertical-align:top;
+  }
+  th{
+    background:#d9eaf7;
+    color:#183b56;
+    text-align:left;
+  }
+  .value-table td{
+    text-align:center;
+    font-weight:bold;
+    background:#f8fbff;
+  }
+  .example{
+    border:2px solid #d8e5f3;
+    border-radius:16px;
+    padding:18px 20px;
+    margin:20px 0;
+    background:#ffffff;
+  }
+  .example-title{
+    font-size:22px;
+    font-weight:bold;
+    color:#1f4e79;
+    margin-bottom:10px;
+  }
+  .label{
+    display:inline-block;
+    background:#e8f3ff;
+    color:#1f4e79;
+    font-weight:bold;
+    padding:3px 8px;
+    border-radius:7px;
+    margin-right:6px;
+  }
+  ul{margin-top:6px;}
+  .question{
+    background:#eef7ee;
+    border-left:8px solid #6aa84f;
+    padding:10px 14px;
+    border-radius:8px;
+    font-weight:bold;
+  }
+  .footer{
+    margin-top:36px;
+    padding:18px;
+    background:#f0f6fb;
+    border-radius:12px;
+    text-align:center;
+    font-weight:bold;
+  }
+  @media print{
+    body{background:#fff;}
+    .page{box-shadow:none; margin:0; max-width:none; border-radius:0;}
+    h2{break-after:avoid;}
+    .example,.card,table{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>🏠 スマートハウス設計 参考資料</h1>
+  <div class="subtitle">～技術はどのような行動や考え方をうながすのだろう～</div>
+
+  <h2>評価の視点</h2>
+  <table>
+    <tr><th>観点</th><th>評価の視点</th></tr>
+    <tr><td>知識・技能</td><td>センサやアクチュエータの仕組みを理解し，目的に応じた自動制御のプログラムを制作することができる。</td></tr>
+    <tr><td>思考・判断・表現</td><td>自動制御によって人の行動や考え方がどのように変化するかを予想し，技術の利点や課題を踏まえて改善案を考えることができる。</td></tr>
+    <tr><td>主体的に学習に取り組む態度</td><td>利用者や社会への影響を考えながら，よりよいスマートハウスを設計しようとしている。</td></tr>
+  </table>
+
+  <h2>micro:bitで使えるセンサ・機能</h2>
+  <div class="grid">
+    <div class="card"><h3>🌡 温度センサ</h3><p><b>できること：</b>周囲の温度を測る。</p><p><b>活用例：</b>暑くなったらエアコンON，寒くなったら暖房ON，熱中症警告。</p></div>
+    <div class="card"><h3>💡 光センサ</h3><p><b>できること：</b>周囲の明るさを0〜255の数値で測る。</p><p><b>活用例：</b>暗くなったら照明ON，明るいときは照明OFF，夜だけ防犯モード。</p></div>
+    <div class="card"><h3>📳 加速度センサ</h3><p><b>できること：</b>振動・傾き・衝撃を検知する。</p><p><b>活用例：</b>防犯カメラ起動，地震警報，帰宅感知。</p></div>
+    <div class="card"><h3>🔘 ボタンA・B</h3><p><b>できること：</b>ボタンが押されたことを検知する。</p><p><b>活用例：</b>外出モード，一括消灯，鍵の開閉，手動リセット。</p></div>
+    <div class="card"><h3>👆 タッチセンサ</h3><p><b>できること：</b>端子やロゴに触れたことを検知する。</p><p><b>活用例：</b>ドアベル，テレビON，暗証番号入力。</p></div>
+    <div class="card"><h3>🎤 音センサ</h3><p><b>できること：</b>周囲の音の大きさを検知する。</p><p><b>活用例：</b>手拍子で照明ON，騒音警告，泣き声検知。</p></div>
+  </div>
+
+  <h2>スマートハウスで制御できるもの</h2>
+  <table>
+    <tr><th>家電・住宅設備</th><th>できることの例</th></tr>
+    <tr><td>室内照明</td><td>ON/OFF，明るさの変更</td></tr>
+    <tr><td>エアコン</td><td>暖房・冷房，弱・強，停止</td></tr>
+    <tr><td>鍵の開閉</td><td>施錠，解錠</td></tr>
+    <tr><td>テレビ</td><td>ON/OFF，警告表示</td></tr>
+    <tr><td>カメラ</td><td>ON/OFF，見守り・防犯</td></tr>
+  </table>
+
+  <h2>設計者として考えよう</h2>
+  <div class="notice">
+    スマートハウスの技術には，<b>「どのような暮らしが望ましいか」</b>という考え方が組み込まれています。
+    便利さだけでなく，人の行動や考え方にどのような影響を与えるかを考えましょう。
+  </div>
+  <ol>
+    <li>この技術は何を大切にしているか。</li>
+    <li>この技術はどんな行動をうながしているか。</li>
+    <li>良い点は何か。</li>
+    <li>困る人や困る場面はないか。</li>
+  </ol>
+
+  <h2>技術に組み込まれやすい価値観</h2>
+  <table class="value-table">
+    <tr><td>安全</td><td>健康</td><td>省エネ</td><td>快適さ</td></tr>
+    <tr><td>防犯</td><td>自由</td><td>環境保護</td><td>公平性</td></tr>
+  </table>
+
+  <h2>設計例</h2>
+
+  <div class="example">
+    <div class="example-title">設計例①　省エネ照明</div>
+    <p><span class="label">プログラム</span>明るさが50以下になったら照明をつける。</p>
+    <p><span class="label">組み込まれた価値観</span>省エネ・環境保護</p>
+    <p><span class="label">うながされる行動</span>必要なときだけ電気を使う。無駄な点灯を減らす。</p>
+    <p><span class="label">良い点</span>電気代の節約になる。環境負荷を減らせる。</p>
+    <p><span class="label">課題</span>人によって暗さの感じ方が違う。曇りの日などは暗く感じる場合がある。</p>
+    <div class="question">設計者への問い：全員にとってちょうどよい明るさはあるだろうか？</div>
+  </div>
+
+  <div class="example">
+    <div class="example-title">設計例②　熱中症防止エアコン</div>
+    <p><span class="label">プログラム</span>温度が28℃を超えたら冷房をつける。</p>
+    <p><span class="label">組み込まれた価値観</span>健康・安全</p>
+    <p><span class="label">うながされる行動</span>暑さを我慢しない。体調管理を意識する。</p>
+    <p><span class="label">良い点</span>熱中症を予防できる。高齢者や子どもの安全につながる。</p>
+    <p><span class="label">課題</span>寒く感じる人もいる。電力消費が増える。</p>
+    <div class="question">設計者への問い：全員に同じ温度設定でよいのだろうか？</div>
+  </div>
+
+  <div class="example">
+    <div class="example-title">設計例③　夜間自動施錠</div>
+    <p><span class="label">プログラム</span>暗くなったら鍵を閉める。</p>
+    <p><span class="label">組み込まれた価値観</span>防犯・安全</p>
+    <p><span class="label">うながされる行動</span>戸締まりを意識する。閉め忘れを防ぐ。</p>
+    <p><span class="label">良い点</span>防犯性が向上する。空き巣対策になる。</p>
+    <p><span class="label">課題</span>家族が締め出される可能性がある。緊急時に困ることがある。</p>
+    <div class="question">設計者への問い：安全と使いやすさのどちらを優先するべきだろうか？</div>
+  </div>
+
+  <div class="example">
+    <div class="example-title">設計例④　テレビ視聴制限</div>
+    <p><span class="label">プログラム</span>テレビを3時間見たら自動でOFFにする。</p>
+    <p><span class="label">組み込まれた価値観</span>健康・生活習慣</p>
+    <p><span class="label">うながされる行動</span>長時間視聴を減らす。早寝を意識する。</p>
+    <p><span class="label">良い点</span>睡眠不足を防げる。生活リズムを整えられる。</p>
+    <p><span class="label">課題</span>利用者の自由を制限する。家族によって必要な視聴時間が異なる。</p>
+    <div class="question">設計者への問い：健康のためなら，利用者の行動を制限してもよいだろうか？</div>
+  </div>
+
+  <div class="example">
+    <div class="example-title">設計例⑤　ボタンを押している間だけ解錠</div>
+    <p><span class="label">プログラム</span>ボタンを押している間だけ鍵を開ける。</p>
+    <p><span class="label">組み込まれた価値観</span>防犯・安全</p>
+    <p><span class="label">うながされる行動</span>鍵を開けっぱなしにしない。防犯を意識する。</p>
+    <p><span class="label">良い点</span>閉め忘れを防げる。防犯性が高まる。</p>
+    <p><span class="label">課題</span>荷物を持っていると不便。高齢者や小さな子どもには使いにくい。</p>
+    <div class="question">設計者への問い：防犯のためなら，使いやすさが多少下がってもよいだろうか？</div>
+  </div>
+
+  <div class="example">
+    <div class="example-title">設計例⑥　防犯カメラ自動起動</div>
+    <p><span class="label">プログラム</span>振動を感知したらカメラを起動する。</p>
+    <p><span class="label">組み込まれた価値観</span>安全・防犯</p>
+    <p><span class="label">うながされる行動</span>防犯を意識する。不審者への警戒を高める。</p>
+    <p><span class="label">良い点</span>侵入者対策になる。防犯記録を残せる。</p>
+    <p><span class="label">課題</span>誤作動で録画されることがある。プライバシーの問題が生じる。</p>
+    <div class="question">設計者への問い：安全のためなら，どこまで記録してもよいだろうか？</div>
+  </div>
+
+  <div class="footer">
+    技術は単に便利な道具ではありません。<br>
+    「どのような行動をしてほしいか」「どのような暮らしが望ましいか」を考えながら設計しましょう。
+  </div>
+</div>
+</body>
+</html>
